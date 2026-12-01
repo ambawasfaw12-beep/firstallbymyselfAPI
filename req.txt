@@ -1,0 +1,131 @@
+PROJECT: Movie Management API
+
+Goal
+
+Build a backend API connected to SQL Server.
+
+Requirements
+Database
+
+Create a database for the project.
+
+Create one table that stores movie information.
+
+The table must contain:
+
+Plain Text
+id
+title
+genre
+release year
+
+Use appropriate SQL data types.
+
+Backend Requirements
+GET All Movies
+
+Create an endpoint that returns all movies from the database.
+
+GET Single Movie
+
+Create an endpoint that returns one movie using its id.
+
+Use route parameters.
+
+Search Movie
+
+Create an endpoint that allows searching a movie by title.
+
+Use query parameters.
+
+Add Movie
+
+Create an endpoint that inserts a new movie into the database.
+
+Use request body data.
+
+Update Movie
+
+Create an endpoint that updates an existing movie.
+
+The movie to update should be identified by an id.
+
+Delete Movie
+
+Create an endpoint that deletes a movie.
+
+The movie to delete should be identified by an id.
+
+Middleware Requirements
+
+Create custom middleware that logs:
+
+Plain Text
+Request Method
+Request URL
+Timestamp
+
+Apply the middleware to the application.
+
+Environment Variables
+
+Use:
+
+Plain Text
+.env
+
+for all database-related secrets and configuration.
+
+Do not hardcode credentials.
+
+Router Requirements
+
+Routes must be separated into their own router file.
+
+Do not place all routes inside:
+
+Plain Text
+server.js
+ 
+Error Handling
+
+Handle situations such as:
+
+Plain Text
+Movie not found
+ 
+Invalid id
+ 
+Database errors
+
+Return meaningful responses.
+
+Folder Structure Requirement
+
+Organize the project into multiple folders.
+
+At minimum separate:
+
+Plain Text
+Database configuration
+ 
+Routes
+ 
+Middleware
+Forbidden 🚫
+Plain Text
+No arrays acting as a database
+ 
+No hardcoded credentials
+ 
+No putting everything in one file
+ 
+What I Expect Wednesday
+Plain Text
+Folder Structure
+ 
+Database Schema
+ 
+Source Code
+ 
+Explanation of Design Decisions
