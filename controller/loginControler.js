@@ -1,5 +1,6 @@
 //import { loignUserIn } from "../model/loginModel.js"
 import { getUserByEmailAndPassword } from "../model/loginModel.js"
+import { getToken } from "../JWT/jwt.js"
 
 export const loginUser = async (req, res) => {
     try {
@@ -24,15 +25,20 @@ export const loginUser = async (req, res) => {
         }
 
         const logingUser = await getUserByEmailAndPassword(reqbody.email, reqbody.password)
-        if (logingUser.recordset.length === 0) {
+
+        const logeduser = logingUser.recordset
+
+        if (logeduser.length === 0) {
             return res.json({
                 message: 'Invalid email or password'
             })
         }
 
         else {
+
+            const jwtToken = getToken(logeduser[0].id, logeduser[0].email)
             res.json({
-                message: 'Welcome Back you loged in'
+                token: jwtToken
             })
         }
 
