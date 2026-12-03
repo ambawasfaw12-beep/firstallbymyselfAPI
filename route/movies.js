@@ -41,6 +41,71 @@ SYSTEM BROKE?
 Error Handling
 */
 
+// 3. Parameterized Queries:- this is for prventhing SQL injection
+// the big idea is that the SQL and the user input stay separeted  User input should be treated as DATA That's the entire reason parameterized queries exist. 
+
+/* 
+FORM THIS 
+`select * from movies
+ where title = '${title}'`
+
+ SQL String
+      +
+User Input
+      =
+One giant command
+
+ TO THIS
+ Take user input and paste it into SQL
+ what they do 
+ Send SQL separately
+Send user data separately
+
+SQL Command
+      +
+Parameters
+      =
+Safe execution
+
+select * from movies
+where title = @title 
+
+the @title tell the sql to hold place it is likepalce holder then we add the user input to it like separately telling the sql  the value so the data and the sql comand travel separately
+
+the syntax 
+ther is a library SQL.reuest() this is apacke that carries value to SQL server safely
+
+EX instead of this 
+const title = req.query.title
+
+await sql.query(`
+    select * from movies
+    where title = '${title}'
+`)
+
+we can do this
+
+const title = req.query.title
+
+const result = await sql
+    .request()
+    .input('title', sql.VarChar, title)
+    .query(`
+        select * from movies
+        where title = @title
+    `)
+
+
+    .input('title', sql.VarChar, title) this mean 
+Create a parameter named "title"
+Type = VarChar
+Value = whatever the user typed
+
+where title = @title this mean
+Use the parameter called title here.
+
+ */
+
 import express from "express";
 import sql from "../db/db.js";
 
@@ -70,8 +135,11 @@ route.get('/search', async (req, res) => {
                 message: ` title didn't provided`
             })
         }
-        const result = await sql.query(`select * from movies
-                             where title = '${title}'`)
+        const result = await sql.request()
+            .input('title', sql.VarChar, title)
+            .query(`select * from movies
+                    where title = @title`)
+
         res.json(result)
     }
     catch (err) {
@@ -81,6 +149,7 @@ route.get('/search', async (req, res) => {
         })
     }
 })
+
 
 route.get('/:id', async (req, res) => {
     try {
@@ -92,8 +161,11 @@ route.get('/:id', async (req, res) => {
             })
         }
 
-        const result = await sql.query(`select * from movies 
-                              where id = ${movieId}`)
+        const result = await sql
+            .request()
+            .input('id', sql.Int, movieId)
+            .query(`select * from movies 
+                              where id = @id`)
 
         if (result.recordset.length === 0) {
             return res.json({
@@ -153,13 +225,20 @@ route.post('/', async (req, res) => {
             releaseYear: reqbody.releaseYear
         }
 
-        await sql.query(`insert into movies 
-                     values( 
-                    ${newMovie.id}, 
-                    '${newMovie.title}', 
-                    '${newMovie.genre}', 
-                    '${newMovie.releaseYear}'
-)`)
+        await sql
+            .request()
+            .input('id', sql.Int, newMovie.id)
+            .input('title', sql.VarChar, newMovie.title)
+            .input('genre', sql.VarChar, newMovie.genre)
+            .input('releaseYear', sql.VarChar, newMovie.releaseYear)
+            .query(`insert into movies 
+                     values(
+                     @id,
+                     @title,
+                     @genre,
+                     @releaseYear
+                     )`
+            )
 
         res.json({
             message: "movie added successfully"
@@ -197,12 +276,19 @@ route.put('/', async (req, res) => {
             releaseYear: reqbody.releaseYear
         }
 
-        const result = await sql.query(`update movies
-                    set id = '${newMovie.id}' ,
-                    title = '${newMovie.title}',
-                    genre = '${newMovie.genre}',
-                    releaseYear = '${newMovie.releaseYear}'
-                    where id = ${id}`)
+        const result = await sql
+            .request()
+            .input('id', sql.Int, newMovie.id)
+            .input('title', sql.VarChar, newMovie.title)
+            .input('genre', sql.VarChar, newMovie.genre)
+            .input('releaseYear', sql.VarChar, newMovie.releaseYear)
+            .input('oldId', sql.Int, id)
+            .query(`update movies
+                    set id = @id ,
+                    title = @title,
+                    genre = @genre,
+                    releaseYear = @releaseYear
+                    where id = @oldId`)
 
         if (result.rowsAffected[0] === 0) {
             return res.json({
@@ -233,8 +319,11 @@ route.delete('/', async (req, res) => {
             })
         }
 
-        const result = await sql.query(`delete FROM movies
-                      where id = ${id}`)
+        const result = await sql
+            .request()
+            .input('id', sql.Int, id)
+            .query(`delete from movies
+                      where id = @id`)
 
 
 
