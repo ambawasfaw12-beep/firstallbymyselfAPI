@@ -161,6 +161,7 @@ import { getMovieById } from "../controller/movieController.js";
 import { addNewMovies } from "../controller/movieController.js";
 import { upadteMovie } from "../controller/movieController.js";
 import { deleteMovie } from "../controller/movieController.js";
+import verifyJWTToken from "../middleware/jwtVerfication.js";
 
 const route = express.Router()
 
@@ -170,11 +171,11 @@ route.get('/search', getMovieByTitle)
 
 route.get('/:id', getMovieById)
 
-route.post('/', addNewMovies)
+route.post('/', verifyJWTToken, addNewMovies)
 
-route.put('/', upadteMovie)
+route.put('/', verifyJWTToken, upadteMovie)
  
-route.delete('/', deleteMovie)
+route.delete('/', verifyJWTToken, deleteMovie)
 
 export default route
 
