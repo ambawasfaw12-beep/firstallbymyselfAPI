@@ -52,7 +52,7 @@ export const getMovieById = async (req, res) => {
             })
         }
 
-        const result = findMovieById(movieId)
+        const result = await findMovieById(movieId)
 
         if (result.recordset.length === 0) {
             return res.json({
