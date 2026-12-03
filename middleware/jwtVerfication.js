@@ -36,3 +36,5 @@ const verifyJWTToken = (req, res, next) => {
 }
 
 export default verifyJWTToken
+
+// fixing the git sending email
