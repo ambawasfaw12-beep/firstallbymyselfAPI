@@ -1,0 +1,21 @@
+{
+  "name": "move",
+  "version": "1.0.0",
+  "description": "Build a backend API connected to SQL Server",
+  "license": "ISC",
+  "author": "yoseph",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon Server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mssql": "^12.8.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
