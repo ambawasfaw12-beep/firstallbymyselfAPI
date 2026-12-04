@@ -23,11 +23,18 @@ export const registerUser = async (req, res) => {
       })
     }
 
+    else if (!reqbody.role) {
+      return res.json({
+        message: 'Role missing'
+      })
+    }
+
     const newUser = {
       id: reqbody.id,
       username: reqbody.username,
       email: reqbody.email,
-      password: reqbody.password
+      password: reqbody.password,
+      role: reqbody.role
     }
     const allUsers = await findUserByEmail(reqbody.email)
     if (allUsers.recordset.length === 0) {

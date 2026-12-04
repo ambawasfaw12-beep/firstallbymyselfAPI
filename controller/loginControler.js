@@ -24,6 +24,12 @@ export const loginUser = async (req, res) => {
             })
         }
 
+        else if (!reqbody.role) {
+            return res.json({
+                message: 'Role missing'
+            })
+        }
+
         const logingUser = await getUserByEmailAndPassword(reqbody.email, reqbody.password)
 
         const logeduser = logingUser.recordset

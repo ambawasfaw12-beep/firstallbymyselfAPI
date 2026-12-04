@@ -18,12 +18,14 @@ export const registerUserDB = async (newUser) => {
         .input('username', sql.VarChar, newUser.username)
         .input('email', sql.VarChar, newUser.email)
         .input('password', sql.VarChar, newUser.password)
+        .input('role', sql.VarChar, newUser.role)
         .query(`insert into users
                 values(
                 @id,
                 @username,
                 @email,
-                @password
+                @password,
+                @role
                 )      
             `)
 }
