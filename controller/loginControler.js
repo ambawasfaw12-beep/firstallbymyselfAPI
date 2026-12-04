@@ -42,7 +42,7 @@ export const loginUser = async (req, res) => {
 
         else {
 
-            const jwtToken = getToken(logeduser[0].id, logeduser[0].email)
+            const jwtToken = getToken(logeduser[0].id, logeduser[0].email, logeduser[0].role)
             res.json({
                 token: jwtToken
             })

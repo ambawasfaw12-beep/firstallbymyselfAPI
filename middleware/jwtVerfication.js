@@ -26,10 +26,12 @@ const verifyJWTToken = (req, res, next) => {
         })
     }
 
-    JWT.verify(token, process.env.JWT_SECRET, (err) =>{
-        if(err){
+    JWT.verify(token, process.env.JWT_SECRET, (err, decoded) => {
+        if (err) {
             return res.json({ message: 'Invalid or expired token' })
         }
+        //now every router after middleware can access it
+        req.user = decoded
         next()
 
     })

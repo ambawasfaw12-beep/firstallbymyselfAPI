@@ -20,9 +20,9 @@ import jwt from "jsonwebtoken"
 dotenv.config()
 
 // don't touch it b/c if just work i didn't understnd it
-export const getToken = (id, email) => {
+export const getToken = (id, email, role) => {
     const token = jwt.sign(
-        { id, email },
+        { id, email, role},
         process.env.JWT_SECRET
     )
 

@@ -162,6 +162,7 @@ import { addNewMovies } from "../controller/movieController.js";
 import { upadteMovie } from "../controller/movieController.js";
 import { deleteMovie } from "../controller/movieController.js";
 import verifyJWTToken from "../middleware/jwtVerfication.js";
+import authorizationVerfication from "../middleware/authorizationVerifaction.js";
 
 const route = express.Router()
 
@@ -169,13 +170,13 @@ route.get('/', getAllMovie)
 
 route.get('/search', getMovieByTitle)
 
-route.get('/:id', getMovieById)
+route.get('/:id', authorizationVerfication,getMovieById)
 
-route.post('/', verifyJWTToken, addNewMovies)
+route.post('/', verifyJWTToken, authorizationVerfication, addNewMovies)
 
-route.put('/', verifyJWTToken, upadteMovie)
+route.put('/', verifyJWTToken, authorizationVerfication, upadteMovie)
  
-route.delete('/', verifyJWTToken, deleteMovie)
+route.delete('/', verifyJWTToken, authorizationVerfication,deleteMovie)
 
 export default route
 
